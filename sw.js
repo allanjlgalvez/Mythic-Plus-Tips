@@ -1,5 +1,5 @@
 // CACHE_NAME y PRECACHE_ASSETS los genera tools/build-sw.js (npm run build:sw).
-const CACHE_NAME = 'mythic-plus-2d88652f14';
+const CACHE_NAME = 'mythic-plus-30d9b80dba';
 
 // Todo lo que la app necesita para funcionar sin conexión.
 const PRECACHE_ASSETS = [

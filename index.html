@@ -739,11 +739,14 @@
             const url = location.href.split('#')[0] + '#mazmorra-' + id;
             const data = { title: `${d.name} · Guía Mítica Plus`, text: `Guía de ${d.name} para Míticas+`, url };
             try {
-                if (navigator.share) return await navigator.share(data);
+                if (navigator.share) {
+                    try { return await navigator.share(data); }
+                    catch (err) { if (err?.name === 'AbortError') return; }
+                }
                 await navigator.clipboard.writeText(url);
                 showToast('Enlace copiado');
-            } catch (err) {
-                if (err?.name !== 'AbortError') showToast('No se pudo compartir');
+            } catch {
+                showToast('No se pudo compartir');
             }
         }
 
@@ -783,7 +786,7 @@
                         </div>
                     </section>
 
-                    <nav class="flex gap-2 overflow-x-auto pb-1">
+                    <nav class="flex gap-2 overflow-x-auto pb-1 custom-scrollbar">
                         ${d.bosses.map((b, i) => navLink(`#guide-boss-${i}`, `${i + 1}. ${b.name}`)).join('')}
                         ${navLink('#guide-trash', 'Trash')}
                         ${d.route?.length ? navLink('#guide-route', 'Ruta') : ''}
@@ -950,13 +953,17 @@
 
         function setClassFilter(c) { activeClassFilter = c; renderClassFilterBadges(); filterMatrix(); }
 
+        function normText(s) {
+            return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
         function filterMatrix() {
-            const txt = document.getElementById('matrix-search').value.toLowerCase().trim();
+            const txt = normText(document.getElementById('matrix-search').value).trim();
             const d = document.getElementById('matrix-dungeon-filter').value;
             const t = document.getElementById('matrix-type-filter').value;
             const filtered = matrixData.filter(r => {
                 const counters = countersFor(r.tag);
-                const haystack = [r.enemy, r.ability.name, r.dungeon, ...counters.map(c => `${c.cls} ${c.spell.name}`)].join(' ').toLowerCase();
+                const haystack = normText([r.enemy, r.ability.name, r.dungeon, ...counters.map(c => `${c.cls} ${c.spell.name}`)].join(' '));
                 return (!txt || haystack.includes(txt)) &&
                     (d === 'ALL' || r.dungeonId === d) &&
                     (t === 'ALL' || r.tag === t) &&
