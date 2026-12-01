@@ -39,7 +39,7 @@ def twaManifest = [
     // - short_name: Shorter string used if |name| is too long.
     // - url: Absolute path of the URL to launch the app with (e.g '/create').
     // - icon: Name of the resource in the drawable folder to use as an icon.
-    shortcuts: [[name:'Guía de mazmorras', short_name:'Guía', url:'http://localhost:8766/Mythic-Plus-Tips/index.html#tab-dungeons', icon:'shortcut_0'],[name:'Matriz de contramedidas', short_name:'Matriz', url:'http://localhost:8766/Mythic-Plus-Tips/index.html#tab-matrix', icon:'shortcut_1'],[name:'Analizador de grupo', short_name:'Analizador', url:'http://localhost:8766/Mythic-Plus-Tips/index.html#tab-analyzer', icon:'shortcut_2']],
+    shortcuts: [[name:'Guía de mazmorras', short_name:'Guía', url:'https://allanjlgalvez.github.io/Mythic-Plus-Tips/index.html#tab-dungeons', icon:'shortcut_0'],[name:'Matriz de contramedidas', short_name:'Matriz', url:'https://allanjlgalvez.github.io/Mythic-Plus-Tips/index.html#tab-matrix', icon:'shortcut_1'],[name:'Analizador de grupo', short_name:'Analizador', url:'https://allanjlgalvez.github.io/Mythic-Plus-Tips/index.html#tab-analyzer', icon:'shortcut_2']],
     // The duration of fade out animation in milliseconds to be played when removing splash screen.
     splashScreenFadeOutDuration: 300,
     generatorApp: 'unknown', // Application that generated the Android Project
@@ -76,12 +76,12 @@ android {
             // The URL the Web Manifest for the Progressive Web App that the TWA points to. This
             // is used by Chrome OS and Meta Quest to open the Web version of the PWA instead of
             // the TWA, as it will probably give a better user experience for non-mobile devices.
-            resValue "string", "webManifestUrl", 'http://localhost:8766/manifest.json'
+            resValue "string", "webManifestUrl", 'https://allanjlgalvez.github.io/Mythic-Plus-Tips/manifest.json'
         
 
         
             // This is used by Meta Quest.
-            resValue "string", "fullScopeUrl", 'http://localhost:8766/Mythic-Plus-Tips/'
+            resValue "string", "fullScopeUrl", 'https://allanjlgalvez.github.io/Mythic-Plus-Tips/'
         
 
         

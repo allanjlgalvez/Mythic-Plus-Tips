@@ -176,25 +176,25 @@
         </div>
 
         <div id="mobile-menu" class="hidden md:hidden bg-[#141210] border-t border-stone-800 px-4 pt-2 pb-4 space-y-2">
-            <button onclick="switchTab('tab-dungeons')" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2 font-bold text-amber-400">
-                <i class="fa-solid fa-dungeon"></i> Guía de Mazmorras
+            <button onclick="switchTab('tab-dungeons')" id="mobile-nav-tab-dungeons" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2 font-bold text-amber-400">
+                <i class="fa-solid fa-dungeon text-amber-500"></i> Guía de Mazmorras
             </button>
-            <button onclick="switchTab('tab-overview')" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
+            <button onclick="switchTab('tab-overview')" id="mobile-nav-tab-overview" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
                 <i class="fa-solid fa-chart-pie text-amber-500"></i> Ecosistema M+
             </button>
-            <button onclick="switchTab('tab-matrix')" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
+            <button onclick="switchTab('tab-matrix')" id="mobile-nav-tab-matrix" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
                 <i class="fa-solid fa-table-list text-amber-500"></i> Matriz de Clases
             </button>
-            <button onclick="switchTab('tab-analyzer')" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
+            <button onclick="switchTab('tab-analyzer')" id="mobile-nav-tab-analyzer" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
                 <i class="fa-solid fa-users-gear text-amber-500"></i> Cobertura de Grupo
             </button>
-            <button onclick="switchTab('tab-calculator')" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
+            <button onclick="switchTab('tab-calculator')" id="mobile-nav-tab-calculator" class="w-full text-left px-3 py-2 text-stone-200 hover:bg-stone-900 rounded flex items-center gap-2">
                 <i class="fa-solid fa-calculator text-amber-500"></i> Calculadora M+
             </button>
         </div>
     </header>
 
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 overflow-hidden">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 overflow-x-clip">
 
         <section id="tab-dungeons" class="space-y-6">
             <div id="dungeon-grid-view" class="view-transition fade-in-slide space-y-6">
@@ -291,15 +291,15 @@
             <div class="companion-panel p-4 rounded-xl space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">Buscar Habilidad/Enemigo</label>
+                        <label for="matrix-search" class="block text-xs font-semibold text-stone-300 mb-1">Buscar Habilidad/Enemigo</label>
                         <input type="text" id="matrix-search" oninput="filterMatrix()" placeholder="Ej. Zurrar, Rav'i, Nova de veneno..." class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg focus:border-amber-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">Mazmorra</label>
+                        <label for="matrix-dungeon-filter" class="block text-xs font-semibold text-stone-300 mb-1">Mazmorra</label>
                         <select id="matrix-dungeon-filter" onchange="filterMatrix()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg focus:border-amber-500 outline-none"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">Tipo Mecánica</label>
+                        <label for="matrix-type-filter" class="block text-xs font-semibold text-stone-300 mb-1">Tipo Mecánica</label>
                         <select id="matrix-type-filter" onchange="filterMatrix()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg focus:border-amber-500 outline-none"></select>
                     </div>
                 </div>
@@ -335,23 +335,23 @@
                 <div class="companion-panel p-5 rounded-xl space-y-4">
                     <h3 class="font-cinzel font-bold text-amber-400 text-base border-b border-stone-700 pb-2">Composición del Grupo</h3>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">Tanque</label>
+                        <label for="party-tank" class="block text-xs font-semibold text-stone-300 mb-1">Tanque</label>
                         <select id="party-tank" onchange="calculatePartyCoverage()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">Sanador</label>
+                        <label for="party-healer" class="block text-xs font-semibold text-stone-300 mb-1">Sanador</label>
                         <select id="party-healer" onchange="calculatePartyCoverage()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">DPS 1</label>
+                        <label for="party-dps1" class="block text-xs font-semibold text-stone-300 mb-1">DPS 1</label>
                         <select id="party-dps1" onchange="calculatePartyCoverage()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">DPS 2</label>
+                        <label for="party-dps2" class="block text-xs font-semibold text-stone-300 mb-1">DPS 2</label>
                         <select id="party-dps2" onchange="calculatePartyCoverage()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">DPS 3 (Flex)</label>
+                        <label for="party-dps3" class="block text-xs font-semibold text-stone-300 mb-1">DPS 3 (Flex)</label>
                         <select id="party-dps3" onchange="calculatePartyCoverage()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg"></select>
                     </div>
                 </div>
@@ -378,12 +378,13 @@
                 <div class="companion-panel p-5 rounded-xl space-y-4">
                     <h3 class="font-cinzel font-bold text-amber-400 text-base border-b border-stone-700 pb-2">Parámetros de la Llave</h3>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">Selecciona Mazmorra</label>
+                        <label for="calc-dungeon" class="block text-xs font-semibold text-stone-300 mb-1">Selecciona Mazmorra</label>
                         <select id="calc-dungeon" onchange="calculateKeyTimes()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-300 mb-1">Nivel de la Piedra (M+)</label>
+                        <label for="calc-level" class="block text-xs font-semibold text-stone-300 mb-1">Nivel de la Piedra (M+)</label>
                         <input type="number" id="calc-level" min="2" max="25" value="10" oninput="calculateKeyTimes()" class="w-full px-3 py-2 text-xs bg-[#141210] border border-stone-700 text-stone-200 rounded-lg">
+                        <p id="calc-death-penalty" class="text-xs text-stone-400 mt-1.5"></p>
                     </div>
                 </div>
                 <div class="companion-panel p-5 rounded-xl flex flex-col justify-between">
@@ -397,7 +398,7 @@
                                 <p class="font-bold text-blue-300 text-xs">+2 Cofres</p><span id="time-plus2" class="font-mono font-bold text-blue-300 text-sm"></span>
                             </div>
                             <div class="p-3 bg-[#141210] border border-stone-700 rounded-lg flex justify-between items-center">
-                                <p class="font-bold text-stone-200 text-xs">+1 Cofre (En Tiempo)</p><span id="time-plus1" class="font-mono font-bold text-stone-800 text-sm"></span>
+                                <p class="font-bold text-stone-200 text-xs">+1 Cofre (En Tiempo)</p><span id="time-plus1" class="font-mono font-bold text-stone-100 text-sm"></span>
                             </div>
                         </div>
                     </div>
@@ -436,6 +437,10 @@
             classColors = Object.fromEntries(classNames.map(c => [c, classesData[c].color]));
         }
 
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
         function timerToMinutes(timer) {
             const [m, s] = timer.split(':').map(Number);
             return m + (s || 0) / 60;
@@ -447,7 +452,7 @@
 
         function renderCalculatorOptions() {
             document.getElementById('calc-dungeon').innerHTML = dungeonsByTimer()
-                .map(d => `<option value="${timerToMinutes(d.timer)}">${d.name} (${d.timer.replace(/:00$/, '')} min)</option>`)
+                .map(d => `<option value="${timerToMinutes(d.timer)}">${esc(d.name)} (${esc(d.timer.replace(/:00$/, ''))} min)</option>`)
                 .join('');
         }
 
@@ -462,7 +467,6 @@
             }
             renderCalculatorOptions();
             renderDungeonSelector();
-            renderMobileDungeonMenu();
             matrixData = buildMatrixRows();
             populateMatrixFilters();
             populatePartySelects();
@@ -494,9 +498,11 @@
             ['tab-overview', 'tab-dungeons', 'tab-matrix', 'tab-analyzer', 'tab-calculator'].forEach(t => {
                 document.getElementById(t).classList.add('hidden');
                 document.getElementById(`nav-${t}`)?.classList.remove('active');
+                document.getElementById(`mobile-nav-${t}`)?.classList.remove('font-bold', 'text-amber-400');
             });
             document.getElementById(tabId).classList.remove('hidden');
             document.getElementById(`nav-${tabId}`)?.classList.add('active');
+            document.getElementById(`mobile-nav-${tabId}`)?.classList.add('font-bold', 'text-amber-400');
         }
 
         // ===== Navegación con historial =====
@@ -555,12 +561,16 @@
                 console.warn('Chart.js no disponible; se omite la gráfica de tiempos.');
                 return;
             }
+            const sorted = dungeonsByTimer();
+            const mins = sorted.map(d => timerToMinutes(d.timer));
+            const yMin = mins.length ? Math.max(0, Math.floor((Math.min(...mins) - 5) / 5) * 5) : 20;
+            const yMax = mins.length ? Math.ceil((Math.max(...mins) + 2) / 5) * 5 : 35;
             const ctx = document.getElementById('timersChart').getContext('2d');
             new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: dungeonsByTimer().map(d => d.shortName || d.name),
-                    datasets: [{ label: 'Minutos', data: dungeonsByTimer().map(d => timerToMinutes(d.timer)), backgroundColor: '#d97706', borderRadius: 4 }]
+                    labels: sorted.map(d => d.shortName || d.name),
+                    datasets: [{ label: 'Minutos', data: mins, backgroundColor: '#d97706', borderRadius: 4 }]
                 },
                 options: { 
                     responsive: true, 
@@ -569,8 +579,8 @@
                     scales: {
                         x: { ticks: { color: '#a8a29e' }, grid: { color: '#292524' } },
                         y: { 
-                            min: 20, 
-                            max: 35, 
+                            min: yMin, 
+                            max: yMax, 
                             ticks: { 
                                 stepSize: 5, 
                                 color: '#a8a29e',
@@ -590,11 +600,11 @@
             const miniNavHtml = `
                 <div class="flex gap-2 overflow-x-auto pb-4 mb-4 border-b border-stone-700/50 custom-scrollbar">
                     ${dungeonsData.map(dMap => `
-                        <button onclick="selectDungeon('${dMap.id}')"
-                                title="${dMap.name}"
-                                aria-label="${dMap.name}"
-                                style="background-image: url('images/${dMap.id}.webp');"
-                                id="mini-nav-${dMap.id}"
+                        <button onclick="selectDungeon('${esc(dMap.id)}')"
+                                title="${esc(dMap.name)}"
+                                aria-label="${esc(dMap.name)}"
+                                style="background-image: url('images/${esc(dMap.id)}.webp');"
+                                id="mini-nav-${esc(dMap.id)}"
                                 class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded bg-cover bg-center border-2 transition-all border-stone-600 opacity-50 hover:opacity-100 hover:border-amber-500">
                         </button>
                     `).join('')}
@@ -602,16 +612,16 @@
             `;
 
             container.innerHTML = dungeonsData.map(d => `
-                <button onclick="selectDungeon('${d.id}')" 
-                        style="background-image: url('images/${d.id}.webp');"
+                <button onclick="selectDungeon('${esc(d.id)}')" 
+                        style="background-image: url('images/${esc(d.id)}.webp');"
                         class="group relative dungeon-card rounded-xl p-4 text-left flex flex-col justify-between aspect-square overflow-hidden shadow-xl">
                     <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amber-500/30 to-transparent rounded-bl-full"></div>
                     <div class="relative z-10">
-                        <span class="text-xs font-bold uppercase tracking-wide text-amber-400 drop-shadow">${d.expansion}</span>
-                        <h3 class="font-cinzel font-bold text-xs sm:text-sm mt-1 text-stone-100 leading-tight group-hover:text-amber-300 transition-colors drop-shadow-md">${d.name}</h3>
+                        <span class="text-xs font-bold uppercase tracking-wide text-amber-400 drop-shadow">${esc(d.expansion)}</span>
+                        <h3 class="font-cinzel font-bold text-xs sm:text-sm mt-1 text-stone-100 leading-tight group-hover:text-amber-300 transition-colors drop-shadow-md">${esc(d.name)}</h3>
                     </div>
                     <div class="mt-2 text-xs font-semibold text-stone-300 flex justify-between items-center relative z-10 border-t pt-2 border-stone-700/60 drop-shadow">
-                        <span class="flex items-center"><i class="fa-solid fa-stopwatch text-amber-400 mr-1"></i> ${d.timer}</span>
+                        <span class="flex items-center"><i class="fa-solid fa-stopwatch text-amber-400 mr-1"></i> ${esc(d.timer)}</span>
                         <span class="flex items-center"><i class="fa-solid fa-skull text-purple-300 mr-1"></i> ${d.bossesCount} Jefes</span>
                     </div>
                 </button>
@@ -619,17 +629,6 @@
 
             // Guardamos la barra de navegación en una variable global para inyectarla en el detalle
             window.miniNavHtmlTemplate = miniNavHtml;
-        }
-
-        function renderMobileDungeonMenu() {
-            const list = document.getElementById('mobile-dungeon-list');
-            if (!list) return;
-            list.innerHTML = dungeonsData.map(d => `
-                <button onclick="selectDungeonFromMobile('${d.id}')" class="w-full text-left px-2 py-1.5 text-xs text-stone-300 hover:bg-stone-900 hover:text-amber-400 rounded flex items-center justify-between">
-                    <span><i class="fa-solid fa-shield-halved text-xs mr-1.5 text-amber-500"></i>${d.name}</span>
-                    <span class="font-mono text-xs text-stone-400">${d.timer}</span>
-                </button>
-            `).join('');
         }
 
         // ===== Guía estilo Method: habilidades estructuradas con etiquetas =====
@@ -823,19 +822,28 @@
                 </div>`;
         }
 
+        let viewTransitionTimer = null;
+        let viewFadeInTimer = null;
+
+        function clearViewTransitionTimers() {
+            clearTimeout(viewTransitionTimer);
+            clearTimeout(viewFadeInTimer);
+        }
+
         function showDungeon(id) {
             const d = dungeonsData.find(x => x.id === id);
             const gridView = document.getElementById('dungeon-grid-view');
             const detailView = document.getElementById('dungeon-detail-view');
 
+            clearViewTransitionTimers();
             if (!gridView.classList.contains('hidden')) {
                 gridView.classList.add('fade-out-slide');
-                setTimeout(() => {
+                viewTransitionTimer = setTimeout(() => {
                     gridView.classList.add('hidden');
                     gridView.classList.remove('fade-out-slide');
                     detailView.classList.remove('hidden');
                     detailView.classList.add('fade-out-slide');
-                    setTimeout(() => {
+                    viewFadeInTimer = setTimeout(() => {
                         detailView.classList.remove('fade-out-slide');
                         detailView.classList.add('fade-in-slide');
                     }, 20);
@@ -846,8 +854,8 @@
                 ${window.miniNavHtmlTemplate}
                 <div class="flex flex-col lg:flex-row justify-between mb-6 gap-3 border-b border-stone-700 pb-4">
                     <div>
-                        <span class="bg-amber-950/60 border border-amber-600/50 text-amber-400 text-xs font-bold px-2.5 py-0.5 rounded-full">${d.expansion}</span>
-                        <h2 class="font-cinzel text-2xl font-bold text-amber-400 mt-2">${d.name}</h2>
+                        <span class="bg-amber-950/60 border border-amber-600/50 text-amber-400 text-xs font-bold px-2.5 py-0.5 rounded-full">${esc(d.expansion)}</span>
+                        <h2 class="font-cinzel text-2xl font-bold text-amber-400 mt-2">${esc(d.name)}</h2>
                     </div>
                 </div>
                 ${renderGuideBody(d)}
@@ -864,25 +872,21 @@
             }
         }
 
-        function selectDungeonFromMobile(id) {
-            toggleMobileMenu();
-            selectDungeon(id);
-        }
-
         function showDungeonGrid() {
             const gridView = document.getElementById('dungeon-grid-view');
             const detailView = document.getElementById('dungeon-detail-view');
 
+            clearViewTransitionTimers();
             detailView.classList.add('fade-out-slide');
 
-            setTimeout(() => {
+            viewTransitionTimer = setTimeout(() => {
                 detailView.classList.add('hidden');
                 detailView.classList.remove('fade-out-slide');
 
                 gridView.classList.remove('hidden');
                 gridView.classList.add('fade-out-slide');
 
-                setTimeout(() => {
+                viewFadeInTimer = setTimeout(() => {
                     gridView.classList.remove('fade-out-slide');
                     gridView.classList.add('fade-in-slide');
                 }, 20);
@@ -1062,10 +1066,20 @@
         }
 
         function calculateKeyTimes() {
-            const s = parseInt(document.getElementById('calc-dungeon').value) * 60;
+            const minutes = parseFloat(document.getElementById('calc-dungeon').value);
+            const s = Number.isFinite(minutes) ? Math.round(minutes * 60) : 0;
             document.getElementById('time-plus3').innerText = formatSeconds(s * 0.60);
             document.getElementById('time-plus2').innerText = formatSeconds(s * 0.80);
             document.getElementById('time-plus1').innerText = formatSeconds(s);
+
+            const levelInput = document.getElementById('calc-level');
+            const penaltyEl = document.getElementById('calc-death-penalty');
+            if (levelInput && penaltyEl) {
+                const level = parseInt(levelInput.value, 10) || 2;
+                penaltyEl.innerHTML = level >= 12
+                    ? 'Penalización por muerte: <span class="text-purple-300 font-semibold">-15 s</span> (Astucia de Xal\'atath).'
+                    : 'Penalización por muerte: <span class="text-stone-200 font-semibold">-5 s</span> (desde +12 sube a -15 s).';
+            }
         }
         function formatSeconds(sec) { const m = Math.floor(sec/60); const s = Math.floor(sec%60); return `${m}:${s<10?'0':''}${s}`; }
     </script>

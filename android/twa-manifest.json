@@ -26,19 +26,19 @@
     {
       "name": "Guía de mazmorras",
       "shortName": "Guía",
-      "url": "http://localhost:8766/Mythic-Plus-Tips/index.html#tab-dungeons",
+      "url": "https://allanjlgalvez.github.io/Mythic-Plus-Tips/index.html#tab-dungeons",
       "chosenIconUrl": "https://allanjlgalvez.github.io/Mythic-Plus-Tips/images/launchericon-192x192.png"
     },
     {
       "name": "Matriz de contramedidas",
       "shortName": "Matriz",
-      "url": "http://localhost:8766/Mythic-Plus-Tips/index.html#tab-matrix",
+      "url": "https://allanjlgalvez.github.io/Mythic-Plus-Tips/index.html#tab-matrix",
       "chosenIconUrl": "https://allanjlgalvez.github.io/Mythic-Plus-Tips/images/launchericon-192x192.png"
     },
     {
       "name": "Analizador de grupo",
       "shortName": "Analizador",
-      "url": "http://localhost:8766/Mythic-Plus-Tips/index.html#tab-analyzer",
+      "url": "https://allanjlgalvez.github.io/Mythic-Plus-Tips/index.html#tab-analyzer",
       "chosenIconUrl": "https://allanjlgalvez.github.io/Mythic-Plus-Tips/images/launchericon-192x192.png"
     }
   ],
@@ -52,7 +52,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "http://localhost:8766/Mythic-Plus-Tips/",
+  "fullScopeUrl": "https://allanjlgalvez.github.io/Mythic-Plus-Tips/",
   "minSdkVersion": 24,
   "orientation": "portrait",
   "fingerprints": [],

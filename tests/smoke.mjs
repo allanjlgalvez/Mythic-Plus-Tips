@@ -13,9 +13,11 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const server = createServer(async (req, res) => {
     const file = normalize(join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
     if (!file.startsWith(ROOT)) return res.writeHead(403).end();
+    const target = file.endsWith('/') || file.endsWith('\\') ? join(file, 'index.html') : file;
     try {
-        res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
-        res.end(await readFile(file.endsWith('/') ? join(file, 'index.html') : file));
+        const body = await readFile(target);
+        res.writeHead(200, { 'content-type': TYPES[extname(target)] || 'application/octet-stream' });
+        res.end(body);
     } catch { res.writeHead(404).end(); }
 }).listen(0);
 const base = `http://localhost:${server.address().port}/index.html`;
@@ -60,6 +62,14 @@ try {
     await page.evaluate(() => switchTab('tab-overview'));
     await page.waitForFunction(() => window.Chart && Chart.getChart('timersChart'), null, { timeout: 5000 }).catch(() => {});
     check(await page.evaluate(() => !!(window.Chart && Chart.getChart('timersChart'))), 'la gráfica de cronómetros se dibuja');
+
+    await page.evaluate(() => switchTab('tab-calculator'));
+    await page.fill('#calc-level', '12');
+    const calc = await page.evaluate(() => ({
+        t1: document.getElementById('time-plus1')?.innerText,
+        penalty: document.getElementById('calc-death-penalty')?.innerText
+    }));
+    check(Boolean(calc.t1) && /-15 s/.test(calc.penalty || ''), 'la calculadora muestra tiempos y penalización por nivel');
 
     check(errors.length === 0, `sin errores en consola${errors.length ? ': ' + errors.join(' | ') : ''}`);
 } finally {
