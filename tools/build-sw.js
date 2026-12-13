@@ -24,10 +24,18 @@ function walk(rel) {
     return fs.readdirSync(abs).sort().flatMap(name => walk(path.posix.join(rel, name)));
 }
 
+const TEXT_EXT = new Set(['.html', '.css', '.json', '.js', '.svg', '.txt', '.md']);
+
+function readForHash(abs) {
+    const buf = fs.readFileSync(abs);
+    if (!TEXT_EXT.has(path.extname(abs).toLowerCase())) return buf;
+    return Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+}
+
 const files = INCLUDE.flatMap(walk).filter(f => !EXCLUDE.some(rx => rx.test(f)));
 
 const hash = crypto.createHash('sha256');
-for (const f of files) hash.update(f).update(fs.readFileSync(path.join(ROOT, f)));
+for (const f of files) hash.update(f).update(readForHash(path.join(ROOT, f)));
 const version = hash.digest('hex').slice(0, 10);
 
 const list = ["    './',", ...files.map(f => `    './${f}',`)].join('\n');
