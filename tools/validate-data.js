@@ -15,6 +15,7 @@ function checkAbility(a, where) {
     if (!Number.isInteger(a.spellId)) err(where, 'habilidad sin spellId');
     if (!a.name) err(where, `spell ${a.spellId} sin nombre (corre npm run sync:wowhead)`);
     if (/^\[.*\]$/.test(a.name || '')) err(where, `spell ${a.spellId} con nombre sin traducir: ${a.name}`);
+    if (/\(\([^)]*\)\)/.test(a.officialDesc || '')) err(where, `spell ${a.spellId} tiene fórmula sin limpiar en officialDesc`);
     if (!a.icon) err(where, `spell ${a.spellId} sin ícono`);
     else if (!fs.existsSync(path.join(ROOT, 'images', 'spells', `${a.icon}.jpg`))) err(where, `falta images/spells/${a.icon}.jpg`);
     for (const t of a.tags || []) if (!TAGS.includes(t)) err(where, `etiqueta desconocida "${t}" en spell ${a.spellId}`);

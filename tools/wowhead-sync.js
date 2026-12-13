@@ -46,6 +46,9 @@ function cleanDescription(html) {
         // Notas condicionales de Blizzard: "[]" vacío se quita y "[texto]" pasa a "(texto)".
         .replace(/\[\]/g, ' ')
         .replace(/\[([^\]]*)\]/g, '($1)')
+        // Fórmulas sin resolver de Wowhead, p. ej. "((20% of Attack Power)) p. de daño" o "por ((80% of Spell Power)) p.".
+        .replace(/\s*\bpor\s+\(\([^)]*\)\)%?\s*(?:p\.?\s*)?/gi, ' ')
+        .replace(/\(\([^)]*\)\)%?\s*(?:p\.?\s+)?(más\s+)?de\s+(daño|sanación|curación|salud)/gi, '$1$2')
         // "116379 p. de daño", "387930 p de daño", "7274 de daño" -> "daño";
         // "29095 p. más de daño" -> "más daño". Los porcentajes se conservan.
         .replace(/\b\d[\d.,]*\s+(?:p\.?\s+)?(más\s+)?de\s+(daño|sanación|curación)/gi, '$1$2')

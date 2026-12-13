@@ -24,7 +24,7 @@
           ],
           "name": "Ola de choque",
           "icon": "ability_warrior_shockwave",
-          "officialDesc": "Envía una oleada de fuerza en un cono frontal que inflige ((20% of Attack Power)) p. de daño y aturde a todos los enemigos que están en un radio de 10 m durante 2 s."
+          "officialDesc": "Envía una oleada de fuerza en un cono frontal que inflige daño y aturde a todos los enemigos que están en un radio de 10 m durante 2 s."
         }
       ]
     },
@@ -133,7 +133,7 @@
           ],
           "name": "Puyazo",
           "icon": "inv_throwingknife_04",
-          "officialDesc": "Ataca con (Puyazo mejorado: tus cuchillas envenenadas / tu mano izquierda) para infligir ((125.4% of Attack Power))% p. de daño físico, disipar todos los efectos de enfurecimiento y aplicar una forma concentrada de tu veneno no letal activo. Otorga 1 p. de combo."
+          "officialDesc": "Ataca con (Puyazo mejorado: tus cuchillas envenenadas / tu mano izquierda) para infligir daño físico, disipar todos los efectos de enfurecimiento y aplicar una forma concentrada de tu veneno no letal activo. Otorga 1 p. de combo."
         },
         {
           "spellId": 408,
@@ -355,7 +355,7 @@
           ],
           "name": "Devorar magia",
           "icon": "spell_nature_purge",
-          "officialDesc": "Purga 1 p. de efecto mágico beneficioso de un enemigo. Si se devora un efecto, sana al Manáfago por ((80% of Spell Power)) p. y otorga 60 de energía vil."
+          "officialDesc": "Purga 1 p. de efecto mágico beneficioso de un enemigo. Si se devora un efecto, sana al Manáfago y otorga 60 de energía vil."
         },
         {
           "spellId": 30283,
@@ -525,7 +525,7 @@
           ],
           "name": "Nova de caos",
           "icon": "spell_fire_felfirenova",
-          "officialDesc": "Desata una erupción de energía vil que inflige ((27.4816% of Attack Power)) p. de daño de caos y aturde a todos los enemigos cercanos durante 3 s. (Fragmentos de caos: Cada enemigo aturdido con Nova de caos tiene un 30% de probabilidad de generar un fragmento de alma menor)"
+          "officialDesc": "Desata una erupción de energía vil que inflige daño de caos y aturde a todos los enemigos cercanos durante 3 s. (Fragmentos de caos: Cada enemigo aturdido con Nova de caos tiene un 30% de probabilidad de generar un fragmento de alma menor)"
         }
       ]
     },
@@ -579,7 +579,7 @@
           ],
           "name": "Llama cauterizante",
           "icon": "ability_evoker_fontofmagic_red",
-          "officialDesc": "Cauteriza las heridas de un aliado y elimina todos los efectos de sangrado, veneno, maldición y enfermedad. Sana ((350% of Spell Power)) p. de salud cuando elimina cualquier efecto."
+          "officialDesc": "Cauteriza las heridas de un aliado y elimina todos los efectos de sangrado, veneno, maldición y enfermedad. Sana salud cuando elimina cualquier efecto."
         }
       ]
     }

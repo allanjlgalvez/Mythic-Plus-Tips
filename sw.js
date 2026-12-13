@@ -1,5 +1,5 @@
 // CACHE_NAME y PRECACHE_ASSETS los genera tools/build-sw.js (npm run build:sw).
-const CACHE_NAME = 'mythic-plus-a54365c5a9';
+const CACHE_NAME = 'mythic-plus-b5b13d2130';
 
 // Todo lo que la app necesita para funcionar sin conexión.
 const PRECACHE_ASSETS = [
@@ -233,7 +233,9 @@ self.addEventListener('activate', event => {
 function putInCache(request, response) {
     if (response && response.ok && response.type === 'basic') {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        caches.open(CACHE_NAME)
+            .then(cache => cache.put(request, copy))
+            .catch(() => {});
     }
     return response;
 }
