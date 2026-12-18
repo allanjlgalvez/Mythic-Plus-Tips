@@ -20,8 +20,8 @@
     "path": "./guia-mitica-plus-upload.keystore",
     "alias": "upload"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
   "shortcuts": [
     {
       "name": "Guía de mazmorras",
@@ -69,5 +69,5 @@
     "window-controls-overlay",
     "minimal-ui"
   ],
-  "appVersion": "1.0.0"
+  "appVersion": "1.0.1"
 }
